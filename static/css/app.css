@@ -1,0 +1,10 @@
+:root{--bg:#fafaf7;--ink:#1b1f23;--mute:#5d646b;--line:#dcdcd4;--acc:#0b5d4b}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--ink:#eceae4;--mute:#9aa1a8;--line:#2b3035;--acc:#4cc2a6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:860px;margin:0 auto;padding:20px}h1{margin:0}header p{color:var(--mute);margin:4px 0 0}
+form{display:flex;flex-wrap:wrap;gap:8px}input,select,button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input{flex:1 1 220px}button{background:var(--acc);color:#fff;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.job{border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job h2{font-size:1.05rem;margin:0}.meta{color:var(--mute);font-size:.9rem}.job a{align-self:center;color:var(--acc);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.job{transition:border-color .15s}.job:hover{border-color:var(--acc)}}

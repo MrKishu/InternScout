@@ -1,8 +1,8 @@
 import logging
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from config import Config
 from backend.database.connection import init_pool
-from backend.routes import health
+from backend.routes import health, jobs
 
 
 def create_app(config_class=Config):
@@ -13,6 +13,11 @@ def create_app(config_class=Config):
     init_pool(app.config["DATABASE_URL"], app.config["DB_POOL_MAX"])
 
     app.register_blueprint(health.bp)
+    app.register_blueprint(jobs.bp)
+
+    @app.get('/')
+    def home():
+        return render_template('index.html', app_name=app.config['APP_NAME'])
 
     @app.after_request
     def security_headers(resp):

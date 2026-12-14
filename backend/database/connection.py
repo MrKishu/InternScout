@@ -30,3 +30,11 @@ def check_db(database_url=None):
     except Exception:
         log.exception("Database health check failed")
         return "down"
+
+
+def fetch_all(sql, params=()):
+    from psycopg.rows import dict_row
+    with _pool.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(sql, params)
+            return cur.fetchall()

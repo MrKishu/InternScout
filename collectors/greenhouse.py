@@ -24,6 +24,9 @@ class GreenhouseCollector(BaseCollector):
 
         data = self.get_json(url, {"content": "true"})
 
+        if data is None:
+            return []
+
         if not isinstance(data, dict) or not isinstance(data.get("jobs"), list):
             raise ValueError(
                 f"Invalid Greenhouse response for board: {board}"
@@ -54,26 +57,16 @@ class GreenhouseCollector(BaseCollector):
             "source": self.name,
             "source_job_id": str(job["id"]),
             "board": board,
-
             "title": (job.get("title") or "").strip(),
-
             "location_raw": location,
             "country": n.country_from(location),
             "work_mode": n.work_mode(location, description),
-
-            "job_type": n.classify_type(
-                job.get("title") or ""
-            ),
-
+            "job_type": n.classify_type(job.get("title") or ""),
             "description": description,
-
             "source_url": url if is_http_url(url) else None,
             "apply_url": url if is_http_url(url) else None,
-
             "experience_min": experience_min,
             "experience_max": experience_max,
-
             "original_posted_at": posted_at,
-
             "raw": job,
         }

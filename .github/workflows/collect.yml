@@ -1,18 +1,36 @@
+
 name: collect-jobs
+
 on:
-  schedule: [{cron: "0 */6 * * *"}]
+  schedule:
+    - cron: "30 0 * * *"
   workflow_dispatch:
-concurrency: {group: collect, cancel-in-progress: false}   # no overlapping runs
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -r requirements.txt
-      - run: python -m backend.database.migrate
-        env: {DATABASE_URL: "${{ secrets.DATABASE_URL }}"}
-      - run: python -m workers.collect_jobs
-        env: {DATABASE_URL: "${{ secrets.DATABASE_URL }}"}
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run database migrations
+        run: python -m backend.database.migrate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Collect jobs
+        run: python -m collectors.collect_jobs
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

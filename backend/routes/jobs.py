@@ -7,7 +7,9 @@ SORTS = {"newest": "j.original_posted_at DESC NULLS LAST", "oldest": "j.original
 TYPES = {"internship", "fresher", "entry_level", "graduate"}
 MODES = {"remote", "hybrid", "onsite", "not_specified"}
 COLS = """j.id,j.title,c.name AS company,j.job_type,j.country,j.location_raw,j.work_mode,j.remote_eligibility,
-  j.experience_min,j.experience_max,j.original_posted_at,j.apply_url,j.source,j.last_checked_at"""
+  j.experience_min,j.experience_max,j.original_posted_at,j.apply_url,j.source,j.last_checked_at,
+  j.salary_min::float AS salary_min,j.salary_max::float AS salary_max,j.currency,j.education,j.deadline,
+  left(j.description, 280) AS summary, (length(j.description) > 280) AS summary_truncated"""
 
 @bp.get("/api/jobs")
 def list_jobs():

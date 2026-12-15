@@ -6,7 +6,12 @@ from backend.routes import health, jobs
 
 
 def create_app(config_class=Config):
-    app = Flask(__name__, static_folder="static", template_folder="templates")
+    app = Flask(
+    __name__,
+    static_folder="public/static",
+    static_url_path="/static",
+    template_folder="templates"
+)
     app.config.from_object(config_class)
 
     logging.basicConfig(level=logging.INFO)

@@ -2,10 +2,6 @@
 
 A job and internship listing platform that collects openings from company career boards into one place.
 
-**Live site:** https://internscout-live.vercel.app/
-
-![InternScout home page](screenshot.png)
-
 ## Why I built it
 Students often have to check many career pages to find openings. InternScout brings them together.
 

@@ -1,15 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ app_name }}: internships and fresher jobs</title>
-<link rel="stylesheet" href="/static/css/app.css"></head><body>
-<header><h1>{{ app_name }}</h1><p>Internships and entry-level jobs. No login needed.</p></header>
-<main><form id="f">
-<input name="q" placeholder="Search title or company" aria-label="Search">
-<select name="job_type" aria-label="Job type"><option value="">Any type</option><option value="internship">Internship</option><option value="fresher">Fresher</option><option value="entry_level">Entry level</option><option value="graduate">Graduate</option></select>
-<select name="work_mode" aria-label="Work mode"><option value="">Any mode</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">On-site</option></select>
-<select name="country" aria-label="Country"><option value="">Any country</option><option>India</option><option>USA</option><option>UK</option><option>Canada</option><option>Germany</option><option>Australia</option></select>
-<select name="sort" aria-label="Sort by"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="closing">Closing soon</option><option value="company">Company A to Z</option></select>
-<button>Search</button><button type="button" id="saved" class="ghost" aria-pressed="false">Saved</button></form>
-<p id="count" aria-live="polite"></p><div id="list"></div><button id="more" hidden>Load more</button></main>
-<dialog id="ov" aria-label="Job overview"></dialog>
-<script src="/static/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ app_name }}: internships and fresher jobs</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+  </head>
+  <body>
+    <header>
+      <h1>{{ app_name }}</h1>
+      <p>Internships and entry-level jobs. No login needed.</p>
+    </header>
+    <main>
+      <form id="f">
+        <input name="q" placeholder="Search title or company" aria-label="Search">
+        <select name="job_type" aria-label="Job type">
+          <option value="">Any type</option>
+          <option value="internship">Internship</option>
+          <option value="fresher">Fresher</option>
+          <option value="entry_level">Entry level</option>
+          <option value="graduate">Graduate</option>
+        </select>
+        <select name="work_mode" aria-label="Work mode">
+          <option value="">Any mode</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="onsite">On-site</option>
+        </select>
+        <select name="country" aria-label="Country">
+          <option value="">Any country</option>
+          <option>India</option>
+          <option>USA</option>
+          <option>UK</option>
+          <option>Canada</option>
+          <option>Germany</option>
+          <option>Australia</option>
+        </select>
+        <select name="sort" aria-label="Sort by">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="closing">Closing soon</option>
+          <option value="company">Company A to Z</option>
+        </select>
+        <button>Search</button><button type="button" id="saved" class="ghost" aria-pressed="false">Saved</button>
+      </form>
+      <p id="count" aria-live="polite"></p>
+      <div id="list"></div><button id="more" hidden>Load more</button>
+    </main>
+    <dialog id="ov" aria-label="Job overview"></dialog>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
